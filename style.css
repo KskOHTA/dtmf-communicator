@@ -1,0 +1,329 @@
+/* ============================================================
+   DTMF 通信機 – stylesheet
+   ============================================================ */
+
+:root {
+  --bg:        #0d1117;
+  --surface:   #161b22;
+  --surface2:  #21262d;
+  --border:    #30363d;
+  --accent:    #58a6ff;
+  --accent2:   #3fb950;
+  --warn:      #f78166;
+  --text:      #c9d1d9;
+  --text-dim:  #8b949e;
+  --radius:    8px;
+  --font-mono: 'Courier New', Courier, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* ---- Layout ---- */
+.app {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+header {
+  text-align: center;
+  padding: 1rem 0 0.5rem;
+}
+
+header h1 {
+  font-size: 1.8rem;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+header .subtitle {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  margin-top: 0.25rem;
+  letter-spacing: 0.05em;
+}
+
+/* ---- Panel ---- */
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+}
+
+.panel-icon { font-size: 1rem; }
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--border);
+  margin-left: auto;
+  transition: background 0.3s;
+}
+.status-dot.active  { background: var(--accent2); box-shadow: 0 0 6px var(--accent2); }
+.status-dot.sending { background: var(--accent);  box-shadow: 0 0 6px var(--accent); }
+
+/* ---- Visualizer ---- */
+#visualizer {
+  width: 100%;
+  height: 64px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: block;
+}
+
+/* ---- Display boxes ---- */
+.display {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.6rem 0.8rem;
+  min-height: 2.8rem;
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  word-break: break-all;
+  color: var(--accent2);
+}
+
+.display-text {
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+}
+
+.display-small {
+  font-size: 0.85rem;
+  min-height: 2rem;
+  color: var(--accent);
+}
+
+.display .placeholder {
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  font-family: inherit;
+  letter-spacing: 0.02em;
+}
+
+/* ---- RX controls ---- */
+.rx-controls {
+  display: flex;
+  gap: 0.6rem;
+}
+
+/* ---- TX text row ---- */
+.tx-text-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tx-input {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.tx-input:focus { border-color: var(--accent); }
+
+/* ---- TX options ---- */
+.tx-options {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+.tx-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tx-options input[type=range] {
+  accent-color: var(--accent);
+  width: 90px;
+}
+
+/* ---- Keypad ---- */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.key {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.7rem 0.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s, transform 0.07s, box-shadow 0.1s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+
+.key:hover  { background: #2d333b; }
+.key:active, .key.pressed {
+  background: var(--accent);
+  color: #000;
+  transform: scale(0.94);
+  box-shadow: 0 0 12px var(--accent);
+}
+
+.key-num {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.key-sub {
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  color: var(--text-dim);
+  margin-top: 0.15rem;
+}
+
+.key:active .key-sub,
+.key.pressed .key-sub { color: #000a; }
+
+.key-ext {
+  background: #1a2233;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.key-ext:hover { background: #1e2b40; }
+.key-ext:active, .key-ext.pressed {
+  background: var(--accent);
+  color: #000;
+}
+
+.key-sym { color: var(--warn); border-color: #5a3030; background: #1f1616; }
+.key-sym:hover { background: #2b1e1e; }
+.key-sym:active, .key-sym.pressed {
+  background: var(--warn);
+  color: #000;
+  box-shadow: 0 0 12px var(--warn);
+}
+
+/* ---- Buttons ---- */
+.btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: background 0.15s, border-color 0.15s;
+}
+.btn:hover { background: #2d333b; }
+
+.btn-listen {
+  flex: 1;
+  justify-content: center;
+  border-color: var(--accent2);
+  color: var(--accent2);
+}
+.btn-listen:hover   { background: #162520; }
+.btn-listen.active  {
+  background: var(--accent2);
+  color: #000;
+  border-color: var(--accent2);
+  animation: pulse 2s infinite;
+}
+
+.btn-send {
+  border-color: var(--accent);
+  color: var(--accent);
+  white-space: nowrap;
+}
+.btn-send:hover { background: #112030; }
+
+.btn-ghost { color: var(--text-dim); }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 185, 80, 0.4); }
+  50%       { box-shadow: 0 0 0 6px rgba(63, 185, 80, 0); }
+}
+
+/* ---- Frequency table ---- */
+.freq-table-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0.75rem 1rem;
+  font-size: 0.82rem;
+}
+
+.freq-table-wrap summary {
+  cursor: pointer;
+  color: var(--text-dim);
+  letter-spacing: 0.04em;
+}
+
+.freq-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+}
+
+.freq-table th,
+.freq-table td {
+  border: 1px solid var(--border);
+  padding: 0.4rem 0.6rem;
+  text-align: center;
+}
+
+.freq-table thead th { color: var(--accent); background: var(--bg); }
+.freq-table tbody th { color: var(--text-dim); background: var(--bg); }
+.freq-table tbody td { font-family: var(--font-mono); font-size: 1rem; }
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .tx-options { flex-direction: column; gap: 0.5rem; }
+  .key { padding: 0.6rem 0.2rem; }
+  .key-num { font-size: 1rem; }
+}

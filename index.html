@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DTMF 通信機</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>DTMF 通信機</h1>
+      <p class="subtitle">Dual-Tone Multi-Frequency Communicator</p>
+    </header>
+
+    <!-- ===== Receive Panel ===== -->
+    <section class="panel" id="rx-panel">
+      <div class="panel-header">
+        <span class="panel-icon">📡</span>
+        <span>受信 (RX)</span>
+        <div class="status-dot" id="rx-dot"></div>
+      </div>
+
+      <canvas id="visualizer"></canvas>
+
+      <div class="display" id="rx-digits" aria-label="受信した DTMF コード"></div>
+      <div class="display display-text" id="rx-text" aria-label="デコードされたテキスト">
+        <span class="placeholder">テキストデコード結果がここに表示されます</span>
+      </div>
+
+      <div class="rx-controls">
+        <button id="listen-btn" class="btn btn-listen">
+          <span class="btn-icon">🎤</span>
+          <span id="listen-label">受信開始</span>
+        </button>
+        <button id="rx-clear-btn" class="btn btn-ghost">クリア</button>
+      </div>
+    </section>
+
+    <!-- ===== Transmit Panel ===== -->
+    <section class="panel" id="tx-panel">
+      <div class="panel-header">
+        <span class="panel-icon">📻</span>
+        <span>送信 (TX)</span>
+        <div class="status-dot" id="tx-dot"></div>
+      </div>
+
+      <!-- Text to DTMF -->
+      <div class="tx-text-row">
+        <input
+          type="text"
+          id="tx-input"
+          class="tx-input"
+          placeholder="テキストを入力して送信..."
+          maxlength="80"
+        />
+        <button id="tx-send-btn" class="btn btn-send">送信</button>
+      </div>
+
+      <div class="tx-options">
+        <label>
+          トーン長:
+          <input type="range" id="tone-dur" min="80" max="500" value="180" step="10">
+          <span id="tone-dur-label">180ms</span>
+        </label>
+        <label>
+          間隔:
+          <input type="range" id="gap-dur" min="40" max="300" value="80" step="10">
+          <span id="gap-dur-label">80ms</span>
+        </label>
+      </div>
+
+      <!-- Keypad -->
+      <div class="keypad">
+        <button class="key" data-digit="1">
+          <span class="key-num">1</span>
+        </button>
+        <button class="key" data-digit="2">
+          <span class="key-num">2</span>
+          <span class="key-sub">ABC</span>
+        </button>
+        <button class="key" data-digit="3">
+          <span class="key-num">3</span>
+          <span class="key-sub">DEF</span>
+        </button>
+        <button class="key key-ext" data-digit="A">
+          <span class="key-num">A</span>
+        </button>
+
+        <button class="key" data-digit="4">
+          <span class="key-num">4</span>
+          <span class="key-sub">GHI</span>
+        </button>
+        <button class="key" data-digit="5">
+          <span class="key-num">5</span>
+          <span class="key-sub">JKL</span>
+        </button>
+        <button class="key" data-digit="6">
+          <span class="key-num">6</span>
+          <span class="key-sub">MNO</span>
+        </button>
+        <button class="key key-ext" data-digit="B">
+          <span class="key-num">B</span>
+        </button>
+
+        <button class="key" data-digit="7">
+          <span class="key-num">7</span>
+          <span class="key-sub">PQRS</span>
+        </button>
+        <button class="key" data-digit="8">
+          <span class="key-num">8</span>
+          <span class="key-sub">TUV</span>
+        </button>
+        <button class="key" data-digit="9">
+          <span class="key-num">9</span>
+          <span class="key-sub">WXYZ</span>
+        </button>
+        <button class="key key-ext" data-digit="C">
+          <span class="key-num">C</span>
+        </button>
+
+        <button class="key key-sym" data-digit="*">
+          <span class="key-num">*</span>
+        </button>
+        <button class="key" data-digit="0">
+          <span class="key-num">0</span>
+          <span class="key-sub">+</span>
+        </button>
+        <button class="key key-sym" data-digit="#">
+          <span class="key-num">#</span>
+        </button>
+        <button class="key key-ext" data-digit="D">
+          <span class="key-num">D</span>
+        </button>
+      </div>
+
+      <!-- TX log -->
+      <div class="display display-small" id="tx-log" aria-label="送信ログ">
+        <span class="placeholder">送信したコードがここに表示されます</span>
+      </div>
+    </section>
+
+    <!-- ===== Frequency Reference ===== -->
+    <details class="freq-table-wrap">
+      <summary>DTMF 周波数表</summary>
+      <table class="freq-table">
+        <thead>
+          <tr><th></th><th>1209 Hz</th><th>1336 Hz</th><th>1477 Hz</th><th>1633 Hz</th></tr>
+        </thead>
+        <tbody>
+          <tr><th>697 Hz</th><td>1</td><td>2</td><td>3</td><td>A</td></tr>
+          <tr><th>770 Hz</th><td>4</td><td>5</td><td>6</td><td>B</td></tr>
+          <tr><th>852 Hz</th><td>7</td><td>8</td><td>9</td><td>C</td></tr>
+          <tr><th>941 Hz</th><td>*</td><td>0</td><td>#</td><td>D</td></tr>
+        </tbody>
+      </table>
+    </details>
+  </div>
+
+  <script src="dtmf.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
